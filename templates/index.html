@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Plan your next trip and organise your itinerary."
+    />
+
+    <title>Travel Planner</title>
+
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a href="/" class="brand">travel planner<span>.</span></a>
+        <span class="header-note">Make room for somewhere new.</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <h1>Plan your next trip.</h1>
+          <p>
+            Where are you going? Share your plans, budget and travel
+            preferences. Start with what you know and work out the rest.
+          </p>
+        </section>
+
+        <section class="planner-layout">
+          <div class="planner-panel">
+            <h2>Tell us about your trip</h2>
+
+            <form id="travelForm">
+              <label for="userInput">Your travel plans</label>
+
+              <textarea
+                id="userInput"
+                name="message"
+                placeholder="I'd like to plan a 5-day trip. I'm travelling with two friends, have a moderate budget, and enjoy exploring local food and nature..."
+                required
+              ></textarea>
+
+              <p class="input-help">
+                Destination, dates, budget or anything else you have in mind.
+              </p>
+
+              <div class="suggestions">
+                <p>Try a starting point</p>
+
+                <div class="prompt-list">
+                  <button
+                    type="button"
+                    data-prompt="Plan a relaxing weekend getaway."
+                  >
+                    Weekend getaway
+                  </button>
+
+                  <button
+                    type="button"
+                    data-prompt="Plan a budget-friendly 5-day holiday."
+                  >
+                    Budget holiday
+                  </button>
+
+                  <button
+                    type="button"
+                    data-prompt="Plan a family holiday with activities for everyone."
+                  >
+                    Family holiday
+                  </button>
+
+                  <button
+                    type="button"
+                    data-prompt="Create a detailed 7-day travel itinerary."
+                  >
+                    7-day itinerary
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="sendBtn" class="submit-btn">
+                <span id="btnText">Create itinerary</span>
+                <span id="btnLoader" class="loader hidden"></span>
+              </button>
+
+              <p class="keyboard-hint">Ctrl + Enter to submit</p>
+            </form>
+          </div>
+
+          <aside class="planning-notes">
+            <h2>A few things to consider</h2>
+
+            <p>
+              You don't need every detail figured out. These can help make the
+              plan more useful.
+            </p>
+
+            <ul>
+              <li>
+                <strong>Destination</strong>
+                <span
+                  >Where you'd like to go and where you're starting from.</span
+                >
+              </li>
+
+              <li>
+                <strong>Duration</strong>
+                <span>Your travel dates or the number of days available.</span>
+              </li>
+
+              <li>
+                <strong>Budget</strong>
+                <span>How much you'd like to spend on the trip.</span>
+              </li>
+
+              <li>
+                <strong>Preferences</strong>
+                <span
+                  >Hotels, sightseeing, food, activities and travel style.</span
+                >
+              </li>
+            </ul>
+          </aside>
+        </section>
+
+        <section id="errorBox" class="error-box hidden" role="alert"></section>
+
+        <section
+          id="resultSection"
+          class="result-section hidden"
+          aria-live="polite"
+        >
+          <div class="result-header">
+            <div>
+              <h2>Your itinerary</h2>
+              <p>Review your travel plan below.</p>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="copy-btn" id="copyBtn">
+                Copy plan
+              </button>
+
+              <button type="button" class="download-btn" id="downloadBtn">
+                Save as PDF
+              </button>
+            </div>
+          </div>
+
+          <div id="pdfContent" class="pdf-content">
+            <h1 class="pdf-title">Your Travel Itinerary</h1>
+            <div id="resultBox" class="result-box"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Good journeys start with good plans.</p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.1/dist/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="/static/script.js"></script>
+  </body>
+</html>
